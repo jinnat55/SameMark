@@ -28,6 +28,6 @@ export async function POST(req) {
 reason: at most 2 short sentences in plain English naming the most likely ambiguity in the wording. Say it is likely, not certain.
 wording: a rewritten rubric line a marker can apply consistently: a one-sentence criterion, then one line per point value from 0 to ${line.max} in the form "n = observable description". Do not copy phrases from the sample answers. Do not change what is being assessed.
 DATA: ${JSON.stringify(data)}` }], schema);
-    return Response.json({ reason: String(out.reason).slice(0, 500), wording: String(out.wording).slice(0, 1200) });
+    return Response.json({ reason: String(out.reason).slice(0, 500), wording: String(out.wording).replace(/\s+(?=[0-6] = )/g, '\n').slice(0, 1200) });
   } catch (e) { return bad(e.status ? e.message : 'Session storage is not reachable.', e.status || 502); }
 }
